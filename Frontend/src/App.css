@@ -1,0 +1,284 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #203747;
+  background-image: url("./assets/bghospital.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 5%;
+  background: rgba(195, 202, 249, 0.92);
+  border-bottom: 2px solid #dceff2;
+  box-shadow: 0 3px 14px rgba(22, 78, 99, 0.08);
+}
+
+.navbar strong {
+  color: #087e8b;
+  font-size: 22px;
+}
+
+.navbar > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: #e0f5f4;
+  color: #087f8c;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+
+.container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 24px;
+}
+
+.doctor-page {
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 0 24px;
+}
+
+.doctor-page h2 {
+  color: #075b70;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.doctor-page > p {
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 24px;
+  margin: 24px 0;
+  border: 1px solid #e1eaf0;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(20, 60, 90, 0.1);
+}
+
+.doctor-form {
+  max-width: 650px;
+  margin: 25px 0;
+  padding: 26px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #dcebef;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(22, 78, 99, 0.1);
+}
+
+.doctor-form h3 {
+  color: #087e8b;
+  margin-top: 0;
+}
+
+.auth {
+  width: min(420px, calc(100% - 32px));
+  max-width: 420px;
+  margin: 55px auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #dcebef;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(22, 78, 99, 0.12);
+}
+
+.auth h2,
+.auth h3 {
+  color: #087e8b;
+  text-align: center;
+}
+
+.auth form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 5px 0 12px;
+  border: 1px solid #cbdde4;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #ffffff;
+  color: #243447;
+}
+
+input:focus {
+  outline: 2px solid #b4e5e8;
+  border-color: #087e8b;
+}
+
+
+button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #087e8b;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: #056471;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: #e5f1f5;
+  color: #205568;
+}
+
+button.secondary:hover {
+  background: #d5e8ee;
+}
+
+button.danger {
+  background: #dc4c4c;
+}
+
+button.danger:hover {
+  background: #b92f2f;
+}
+
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+
+.doctor-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+
+
+.doctor-item {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #dcebef;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 5px 20px rgba(22, 78, 99, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doctor-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(22, 78, 99, 0.15);
+}
+
+.doctor-card h3 {
+  color: #087e8b;
+  font-size: 21px;
+}
+
+.doctor-card p {
+  color: #5d7280;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+
+a {
+  color: #087e8b;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+.error {
+  color: #bd3030;
+  background: #fff0f0;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+
+@media (max-width: 900px) {
+  .doctor-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 600px) {
+  .doctor-list {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+
+  .doctor-page {
+    padding: 0 14px;
+  }
+
+  .navbar {
+    padding: 16px;
+  }
+
+  .doctor-page h2 {
+    font-size: 25px;
+  }
+
+  .auth {
+    margin: 25px auto;
+    padding: 22px;
+  }
+
+  .doctor-form {
+    padding: 18px;
+  }
+}

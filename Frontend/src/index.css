@@ -1,0 +1,86 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f8fb;
+  color: #243447;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 5%;
+  background: #ffffff;
+  color: #126782;
+  border-bottom: 1px solid #dce7ef;
+  box-shadow: 0 2px 8px rgba(20, 60, 90, 0.06);
+}
+
+.navbar strong {
+  font-size: 20px;
+}
+
+.navbar div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #e0f5f4;
+  color: #087f8c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card {
+  background: #ffffff;
+  padding: 24px;
+  border: 1px solid #e1eaf0;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(20, 60, 90, 0.06);
+  margin-bottom: 24px;
+}
+
+
+.auth {
+  width: 100%;
+  max-width: 420px;
+  margin: 50px auto;
+}
+
+.auth h2,
+.auth h3 {
+  text-align: center;
+  color: #126782;
+}
+
+.auth form,
+.doctor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
