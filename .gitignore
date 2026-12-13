@@ -2,3 +2,7 @@ Backend/target/
 Frontend/node_modules/
 .env
 *.log
+
+Hospital Doctor Directory/
+
+Backend/error.txt
