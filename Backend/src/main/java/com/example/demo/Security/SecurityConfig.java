@@ -36,7 +36,7 @@ public class SecurityConfig {
             UserDetailsService userDetailsService) throws Exception {
 
         http
-            .cors(cors -> {})
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -51,7 +51,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/doctors/**")
                     .hasAnyRole("PATIENT", "ADMIN")
 
-                // Only ADMIN can add, update, or delete doctors
+                // Only ADMIN can manage doctors
                 .requestMatchers(HttpMethod.POST, "/api/doctors/**")
                     .hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/doctors/**")
@@ -59,7 +59,6 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.DELETE, "/api/doctors/**")
                     .hasRole("ADMIN")
 
-                // All other endpoints require authentication
                 .anyRequest().authenticated()
             )
             .exceptionHandling(exception -> exception
@@ -75,19 +74,27 @@ public class SecurityConfig {
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
+
         CorsConfiguration config = new CorsConfiguration();
 
-       config.setAllowedOrigins(
-    List.of(
-        "http://localhost:5173",
-        "http://localhost:5174"
-    ));
+        // Frontend URLs
+        config.setAllowedOrigins(List.of(
+            "http://localhost:5173",
+            "http://localhost:5174",
+            "https://hospital-doctor-directory.vercel.app"
+        ));
 
-        config.setAllowedMethods(
-            List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        // Allowed HTTP methods
+        config.setAllowedMethods(List.of(
+            "GET", "POST", "PUT", "DELETE", "OPTIONS"
+        ));
 
-        config.setAllowedHeaders(
-            List.of("Authorization", "Content-Type"));
+        // Allowed headers
+        config.setAllowedHeaders(List.of(
+            "Authorization", "Content-Type"
+        ));
+
+        config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
             new UrlBasedCorsConfigurationSource();
